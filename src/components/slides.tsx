@@ -51,7 +51,7 @@ export function Hero() {
     <section
       id="hero"
       ref={ref}
-      aria-label="Meet Pace"
+      aria-label="Meet Switchboard"
       onPointerMove={(e) => px.set(e.clientX / window.innerWidth - 0.5)}
       className="relative flex min-h-[100svh] flex-col bg-ink pt-[var(--nav-h)] grid-floor"
     >
@@ -63,12 +63,12 @@ export function Hero() {
           <span className="bracket br" />
 
           <div className="relative z-10 lg:col-span-7">
-            <h1 className="text-[clamp(4rem,12.5vw,9.5rem)] leading-[0.9]">
-              <span className="sr-only">Meet Pace.</span>
+            <h1 className="text-[clamp(2.75rem,min(11vw,7.2vw+1rem),5.75rem)] leading-[0.95]">
+              <span className="sr-only">Meet Switchboard.</span>
               <span aria-hidden="true">
                 <Typed text="Meet" />
                 <br />
-                <Typed text="Pace." />
+                <Typed text="Switchboard." />
                 <span className="caret ml-2 text-mint" />
               </span>
             </h1>
@@ -78,7 +78,7 @@ export function Hero() {
               transition={{ delay: 1.1, duration: 0.5 }}
               className="mt-6 max-w-[34ch] text-lg text-soft sm:text-xl"
             >
-              Pace tracks your job hunt and helps you ace every interview.
+              Switchboard tracks your job hunt and helps you ace every interview.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -106,7 +106,7 @@ export function Hero() {
 
             <motion.div style={{ x: xMid, y: yMid }} className="absolute inset-[14%]">
               <div className="drift size-full">
-                <Mascot className="size-full" label="Pace, the pixel mascot" />
+                <Mascot className="size-full" label="Switchboard, the pixel mascot" />
               </div>
             </motion.div>
 
@@ -204,7 +204,7 @@ const STEPS: Step[] = [
     summary: "Get every job into one place without typing it in.",
     points: [
       ["", "Share a job post, email or invite from any app on your phone, the web or your desktop."],
-      ["", "Pace reads it and saves the role, the company, the dates and what the job asks for."],
+      ["", "Switchboard reads it and saves the role, the company, the dates and what the job asks for."],
       ["", "After an interview, record a short voice note while it is still fresh."],
     ],
   },
@@ -215,7 +215,7 @@ const STEPS: Step[] = [
     points: [
       ["", "Every job sits in a stage: saved, applied, interview or offer."],
       ["", "Deadlines and interview dates show up in one simple list."],
-      ["", "Pace reminds you who to follow up with, and when."],
+      ["", "Switchboard reminds you who to follow up with, and when."],
     ],
   },
   {
@@ -223,7 +223,7 @@ const STEPS: Step[] = [
     title: "Draft and send",
     summary: "An application written for each job, sent only when you say so.",
     points: [
-      ["", "Pace tailors your résumé points and cover note to the job post."],
+      ["", "Switchboard tailors your résumé points and cover note to the job post."],
       ["", "You read it and change anything you like."],
       ["", "Nothing is sent until you say yes."],
     ],
@@ -243,7 +243,7 @@ const STEPS: Step[] = [
     title: "Learn",
     summary: "Each interview makes the next one easier.",
     points: [
-      ["", "Pace reads your voice notes and finds patterns, like the same weak spot twice."],
+      ["", "Switchboard reads your voice notes and finds patterns, like the same weak spot twice."],
       ["", "It adds practice for that spot to your next plan."],
       ["", "Every tip shows which note it came from."],
     ],
@@ -397,8 +397,8 @@ function LoopStage({ p, el }: { p: MotionValue<number>; el: RefObject<HTMLElemen
   return (
     <div className="grid gap-4 lg:grid-cols-12 lg:items-stretch lg:gap-8">
       <div className="lg:col-span-4">
-        <h2 className="text-[clamp(1.75rem,2.6vw,2.25rem)] !leading-[1.1] lg:whitespace-nowrap">How Pace works</h2>
-        <p className="mt-2 text-soft max-lg:hidden">Pace always shows where its advice comes from.</p>
+        <h2 className="text-[clamp(1.75rem,2.6vw,2.25rem)] !leading-[1.1] lg:whitespace-nowrap">How Switchboard works</h2>
+        <p className="mt-2 text-soft max-lg:hidden">Switchboard always shows where its advice comes from.</p>
 
         <ol className="mt-5 grid gap-2 max-lg:hidden">
           {STEPS.map((t, i) => (
@@ -527,7 +527,7 @@ export function Voice() {
             <p className="mb-4 min-h-[1.6em]">
               <Typewriter text="I messed up the caching question again." start={seen} />
             </p>
-            <p className="font-bold text-mint">Pace</p>
+            <p className="font-bold text-mint">Switchboard</p>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: seen ? 1 : 0 }} transition={{ delay: 1.2 }} className="text-soft">
               That is the second time. Your next plan starts with 10 minutes of caching practice, based on both notes.
               <span className="caret ml-1 text-mint" />
@@ -572,7 +572,7 @@ const DEVICES: { glyph: GlyphName; title: string; how: string }[] = [
   { glyph: "tablet", title: "iPhone and iPad", how: "Share from any app, or use Shortcuts" },
   { glyph: "web", title: "Web app", how: "Paste a link to a job" },
   { glyph: "desktop", title: "Desktop", how: "Mac, Windows and Linux" },
-  { glyph: "mail", title: "Email", how: "Forward emails to Pace" },
+  { glyph: "mail", title: "Email", how: "Forward emails to Switchboard" },
 ];
 
 export function Platforms() {
@@ -659,8 +659,8 @@ export function Scope() {
 /* ============ 7. Demo (pinned timecode scrub) ============ */
 
 const DEMO = [
-  { t: 0, title: "Share from the phone", text: "A backend engineer job is shared to Pace. The web page updates right away." },
-  { t: 30, title: "Check your fit", text: "Pace shows 3 gaps and the lines of the job post behind them." },
+  { t: 0, title: "Share from the phone", text: "A backend engineer job is shared to Switchboard. The web page updates right away." },
+  { t: 30, title: "Check your fit", text: "Switchboard shows 3 gaps and the lines of the job post behind them." },
   { t: 70, title: "Practice by voice", text: "A one-minute taste of the five-minute mock interview." },
   { t: 110, title: "Record a voice note", text: "“I messed up the caching question again.” Check the notes, then save." },
   { t: 150, title: "Your plan improves", text: "The next plan starts with caching practice, based on both notes." },
@@ -722,8 +722,8 @@ function SceneShare({ p }: { p: MotionValue<number> }) {
     <div className={`flex size-full items-center gap-[3%] px-[5%] pb-[15%] ${SCENE_TEXT}`}>
       <div className="relative w-[16%] shrink-0 text-mint">
         <Glyph name="phone" className="h-auto w-full" />
-        <Ramp l={l} a={0.03} b={0.1} mode="pop" className="absolute inset-x-[-14%] bottom-[14%] bg-coral px-1 py-0.5 text-center font-bold text-ink">
-          Pace
+        <Ramp l={l} a={0.03} b={0.1} mode="pop" className="absolute bottom-[14%] left-1/2 -translate-x-1/2 whitespace-nowrap bg-coral px-1.5 py-0.5 text-center text-[0.7em] font-bold text-ink">
+          Switchboard
         </Ramp>
         <p className="mt-1 text-center font-bold text-text">Share</p>
       </div>
@@ -1063,14 +1063,14 @@ function DemoStage({ p, el }: { p: MotionValue<number>; el: RefObject<HTMLElemen
 const PHASES = [
   { k: "Now", t: "This weekend", d: "Save jobs, track them, check your fit, practice by voice and learn from each interview. On phone and web.", h: "lg:min-h-[14rem]", c: "bg-ink text-text" },
   { k: "Next", t: "Version 1", d: "Full phone and desktop apps, a browser add-on, email forwarding and reminders.", h: "lg:min-h-[19rem]", c: "bg-mint-deep text-text" },
-  { k: "Then", t: "Version 2", d: "Pace writes tailored applications and replies to recruiters. You approve before anything is sent.", h: "lg:min-h-[24rem]", c: "bg-mint text-ink" },
+  { k: "Then", t: "Version 2", d: "Switchboard writes tailored applications and replies to recruiters. You approve before anything is sent.", h: "lg:min-h-[24rem]", c: "bg-mint text-ink" },
 ];
 
 export function Roadmap() {
   return (
     <Slide id="roadmap" tag="Roadmap" tone="paper">
       <Reveal>
-        <h2 className={`${H2} max-w-[24ch]`}>Where Pace goes next</h2>
+        <h2 className={`${H2} max-w-[24ch]`}>Where Switchboard goes next</h2>
       </Reveal>
       <ol className="mt-8 grid gap-3 lg:grid-cols-3 lg:items-end">
         {PHASES.map((ph, i) => (
@@ -1131,11 +1131,11 @@ export function Success() {
 
 export function Close() {
   return (
-    <Slide id="close" tag="Pace">
+    <Slide id="close" tag="Switchboard">
       <div className="grid items-center gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">
           <Reveal>
-            <p className="font-display text-[clamp(5.5rem,20vw,16rem)] leading-[0.85]">Pace</p>
+            <p className="font-display text-[clamp(2.75rem,10.5vw,7rem)] leading-[0.9]">Switchboard</p>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-[40ch] text-lg text-soft sm:text-xl">Your personal job search agent, on every device you search from.</p>
@@ -1158,7 +1158,7 @@ export function Close() {
           className="mx-auto w-[min(60vw,300px)] lg:col-span-4 lg:w-full"
         >
           <div className="drift">
-            <Mascot className="w-full" label="Pace, waving its flag" />
+            <Mascot className="w-full" label="Switchboard, waving its flag" />
           </div>
         </motion.div>
       </div>

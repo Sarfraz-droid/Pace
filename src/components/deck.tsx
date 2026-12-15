@@ -20,7 +20,7 @@ import type { Mood } from "./pixel";
 export type SlideDef = { id: string; label: string; short: string; mood: Mood };
 
 export const SLIDES: SlideDef[] = [
-  { id: "hero", label: "Meet Pace", short: "Meet Pace", mood: "idle" },
+  { id: "hero", label: "Meet Switchboard", short: "Meet Switchboard", mood: "idle" },
   { id: "problem", label: "The problem", short: "Problem", mood: "right" },
   { id: "loop", label: "How it works", short: "How it works", mood: "idle" },
   { id: "voice", label: "Voice prep", short: "Voice prep", mood: "listen" },
@@ -29,7 +29,7 @@ export const SLIDES: SlideDef[] = [
   { id: "demo", label: "The three-minute demo", short: "Demo", mood: "idle" },
   { id: "roadmap", label: "Roadmap", short: "Roadmap", mood: "right" },
   { id: "success", label: "How we measure it", short: "Success", mood: "left" },
-  { id: "close", label: "Pace", short: "Pace", mood: "idle" },
+  { id: "close", label: "Switchboard", short: "Switchboard", mood: "idle" },
 ];
 
 /* ---------- scroll progress across the whole deck ---------- */

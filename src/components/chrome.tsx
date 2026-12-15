@@ -21,7 +21,7 @@ export function Nav({ active }: { active: number }) {
         <div className="mx-auto flex h-full max-w-[var(--container)] items-center justify-between px-4 lg:px-14">
           <a href="#hero" className="flex items-center gap-2 font-display text-2xl text-text">
             <Mascot flag={false} className="aspect-[16/19] h-6" />
-            Pace
+            Switchboard
           </a>
           <nav aria-label="Slides" className="hidden items-center gap-6 text-sm lg:flex">
             {NAV_LINKS.map((s) => {
@@ -104,7 +104,7 @@ export function Nav({ active }: { active: number }) {
   );
 }
 
-/** Progress rail: pixel Pace rides it as the deck scrolls and changes face per slide. */
+/** Progress rail: pixel Switchboard rides it as the deck scrolls and changes face per slide. */
 export function Rail({ pos, active }: { pos: MotionValue<number>; active: number }) {
   const vertical = useMediaQuery("(min-width: 1024px)");
   const trackRef = useRef<HTMLDivElement>(null);
