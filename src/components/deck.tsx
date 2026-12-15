@@ -200,7 +200,7 @@ const TONE: Record<Tone, string> = {
 
 function Frame({ tag, children }: { tag: string; children: ReactNode }) {
   return (
-    <div className="relative mx-auto flex h-full w-full max-w-[var(--container)] flex-col px-3 py-3 sm:px-6 lg:px-14 lg:py-6">
+    <div className="relative mx-auto flex h-full min-h-0 w-full max-w-[var(--container)] flex-1 flex-col px-3 py-3 sm:px-6 lg:px-14 lg:py-6">
       <div className="relative flex min-h-0 flex-1 flex-col px-4 pb-6 pt-4 sm:px-8 lg:px-10 lg:pb-8">
         <span className="bracket tl" />
         <span className="bracket tr" />
@@ -268,7 +268,7 @@ export function Pinned({
       style={{ height: `${length * 100}svh` }}
       className={`relative ${TONE[tone]}`}
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden pb-[var(--rail-h)] pt-[var(--nav-h)] lg:pb-0">
+      <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden pb-[var(--rail-h)] pt-[var(--nav-h)] lg:pb-0">
         <Frame tag={tag}>
           <div className="flex min-h-0 flex-1 flex-col justify-center">{children(scrollYProgress, ref)}</div>
         </Frame>
