@@ -1,0 +1,202 @@
+/* hallmark v2.0.0 | theme: custom, retro terminal deck (by request) | genre: atmospheric | shape: pinned scroll deck | job: watch the demo | signature: pixel Pace rides the progress rail and changes state per slide | material: product built in pixels, no photographs | absent: logos, quotes, metrics */
+/* critique: a neon terminal deck can read as generic; answered by two logo accents only, hard structure (corner brackets, hairline cells) and sentence-case labels */
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "tailwindcss";
+
+@theme {
+  --color-void: #050912;
+  --color-ink: #0b1426;
+  --color-panel: #111d36;
+  --color-line: #28406a;
+  --color-text: #e8f1f0;
+  --color-soft: #9fb4c6;
+  --color-mint: #00d1a5;
+  --color-mint-pale: #c8f7e0;
+  --color-mint-deep: #0a7d68;
+  --color-coral: #ff6f55;
+  --color-coral-deep: #b3301a;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --container: 1240px;
+  --nav-h: 56px;
+  --rail-h: 44px;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: var(--rail-h);
+}
+
+@media (min-width: 1024px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--color-mint);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+  transition: none;
+}
+
+.on-coral :focus-visible,
+.on-paper :focus-visible {
+  outline-color: var(--color-ink);
+}
+
+/* graph-paper floor behind every slide */
+.grid-floor {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-line) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-line) 45%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.07;
+  background: repeating-linear-gradient(to bottom, var(--color-void) 0 1px, transparent 1px 3px);
+}
+
+/* corner brackets on a slide frame */
+.bracket {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: var(--color-mint);
+  border-style: solid;
+  border-width: 0;
+}
+.bracket.tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.bracket.tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.bracket.bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.bracket.br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.on-coral .bracket,
+.on-paper .bracket {
+  border-color: var(--color-ink);
+}
+
+/* pixel step edges for cells */
+.pixel-cell {
+  border: 2px solid var(--color-line);
+  background: var(--color-panel);
+  transition: border-color 0.15s steps(2), transform 0.15s steps(2);
+}
+
+/* keyframes: transform and opacity only */
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  94% { transform: scaleY(0.1); }
+}
+.mascot-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.2s steps(1) infinite;
+}
+
+@keyframes flag {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(1px); }
+}
+.mascot-flag {
+  animation: flag 0.9s steps(1) infinite;
+}
+
+@keyframes caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  background: currentColor;
+  vertical-align: -0.12em;
+  animation: caret 1s steps(1) infinite;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--r, 0deg)); }
+  50% { transform: translate3d(0, -8px, 0) rotate(var(--r, 0deg)); }
+}
+.drift {
+  animation: drift 5s steps(8) infinite;
+}
+
+@keyframes march {
+  to { stroke-dashoffset: -24; }
+}
+.march {
+  animation: march 1.2s linear infinite;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  background: var(--color-mint);
+  color: var(--color-ink);
+  padding: 8px 14px;
+  font-weight: 700;
+}
+.skip-link:focus-visible {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
